@@ -1,0 +1,30 @@
+---
+const { page } = Astro.props;
+const fields = ['name', 'company_name', 'email', 'subject', 'comment'];
+---
+<div class="contacts">
+  <div>
+    <h2>{page.question}</h2>
+    <p>{page.intro}</p>
+    <ul>
+      <li><span>✉</span><a href="mailto:prefer@prefer.pt">prefer@prefer.pt</a></li>
+      <li><span>☎</span>+351 22 609 79 40</li>
+      <li><span>WA</span>+351 91 293 52 03</li>
+      <li><span>⌖</span><address>Z.I. da Maia I, Sector IX<br />Rua João Veiga Anjos, n.30, Lote 7<br />4470-439 Maia<br />Portugal</address></li>
+    </ul>
+  </div>
+
+  <!-- Sending is not set up: GitHub Pages cannot receive form posts. -->
+  <form onsubmit="return false">
+    {fields.map((field, i) => (
+      <label>
+        {page.labels[i]}
+        {field === 'comment'
+          ? <textarea name={field} rows="10" />
+          : <input name={field} type={field === 'email' ? 'email' : 'text'} />}
+      </label>
+    ))}
+    <button type="button" disabled>{page.submit}</button>
+    <small>This form does not send messages yet.</small>
+  </form>
+</div>

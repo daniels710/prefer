@@ -1,0 +1,41 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Gallery from '../../components/Gallery.astro';
+import Home from '../../components/Home.astro';
+import Specs from '../../components/Specs.astro';
+import Contacts from '../../components/Contacts.astro';
+import { url } from '../../url.js';
+import site from '../../data/site.json';
+
+export function getStaticPaths() {
+  return Object.entries(site).flatMap(([lang, { pages }]) =>
+    Object.entries(pages).map(([path, page]) => ({
+      params: { lang, path: path.replace(/\/$/, '') || undefined },
+      props: { lang, path, page },
+    })),
+  );
+}
+
+const { lang, path, page } = Astro.props;
+const html = page.html?.replaceAll('@media/', url('media/'));
+// The products and references pages have no heading, so the tab uses the menu label.
+const tabTitle = page.title || site[lang].nav.find((item) => item.path === path)?.label;
+---
+<Layout lang={lang} path={path} title={tabTitle} bleed={page.home}>
+  {page.home && <Home lang={lang} />}
+  {page.title && <h1>{page.title}</h1>}
+  {html && <div class="content" set:html={html} />}
+  {page.cards && (
+    <div class="cards">
+      {page.cards.map((card) => (
+        <a href={url(`${lang}/${card.path}`)}>
+          <img src={url(`media/${card.img}`)} alt="" width="300" height="200" loading="lazy" />
+          <span>{card.title}</span>
+        </a>
+      ))}
+    </div>
+  )}
+  <Specs lang={lang} path={path} />
+  {page.gallery && <Gallery images={page.gallery} />}
+  {path === 'contacts/' && <Contacts page={page} />}
+</Layout>
