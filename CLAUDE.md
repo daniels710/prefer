@@ -30,11 +30,11 @@ If a check fails, stop and say so.
 
 ## Site
 
+- Merging into `main` deploys to GitHub Pages (`.github/workflows/deploy.yml`).
 - Astro. Preview with the `site` configuration in `.claude/launch.json`.
 - Page text for all four languages is in `src/data/site.json`; images are in `public/media/`.
 - Home page text is in `src/data/home.js`. Its project specs, and the product specs in `src/data/products.js`, are invented samples; keep `SPECS_ARE_SAMPLES` true until the client replaces them.
 
 ## Not set up yet
 
-- GitHub Pages workflow (set `BASE_PATH=/prefer/`)
 - Contact form delivery
