@@ -16,8 +16,10 @@ export function getStaticPaths() {
 
 const { lang, path, page } = Astro.props;
 const html = page.html?.replaceAll('@media/', url('media/'));
+// The products and references pages have no heading, so the tab uses the menu label.
+const tabTitle = page.title || site[lang].nav.find((item) => item.path === path)?.label;
 ---
-<Layout lang={lang} path={path} title={page.title}>
+<Layout lang={lang} path={path} title={tabTitle}>
   {page.home && <img class="hero" src={url('media/home.jpg')} alt="Prefer" width="1600" height="1200" />}
   {page.title && <h1>{page.title}</h1>}
   {html && <div class="content" set:html={html} />}
