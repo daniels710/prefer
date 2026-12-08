@@ -28,6 +28,12 @@ If a check fails, stop and say so.
 - Never force push.
 - Never commit secrets or `.env` files. The repository may be public.
 
+## Site
+
+- Astro. Preview with the `site` configuration in `.claude/launch.json`.
+- Page text for all four languages is in `src/data/site.json`; images are in `public/media/`.
+
 ## Not set up yet
 
-- Site stack, preview (`.claude/launch.json`) and GitHub Pages workflow
+- GitHub Pages workflow (set `BASE_PATH=/prefer/`)
+- Contact form delivery

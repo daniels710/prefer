@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import { url } from '../url.js';
+import site from '../data/site.json';
+
+const { lang, path, title } = Astro.props;
+const { nav, footer } = site[lang];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Keep search engines away while this is a copy of the live site. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title ? `${title} | Prefer` : 'Prefer'}</title>
+    <link rel="icon" href={url('media/favicon.ico')} />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" />
+  </head>
+  <body>
+    <div class="wrap languages">
+      {Object.keys(site).map((l, i) => (
+        <Fragment>
+          {i > 0 && <span class="sep">|</span>}
+          {l === lang ? <strong>{l}</strong> : <a href={url(`${l}/${path}`)}>{l}</a>}
+        </Fragment>
+      ))}
+    </div>
+
+    <header>
+      <div class="wrap bar">
+        <a href={url(`${lang}/`)}><img src={url('media/logo.png')} alt="Prefer" width="162" height="121" /></a>
+        <nav class="desktop">
+          {nav.map((item) => <a href={url(`${lang}/${item.path}`)}>{item.label}</a>)}
+        </nav>
+        <button class="burger" aria-label="Menu" onclick="document.getElementById('menu').showModal()">
+          <svg viewBox="0 0 100 80" width="40" height="40" aria-hidden="true"><rect width="100" height="20" /><rect y="30" width="100" height="20" /><rect y="60" width="100" height="20" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap"><slot /></div>
+    </main>
+
+    <footer>
+      <p class="policies">
+        {footer.map((item, i) => (
+          <Fragment>{i > 0 && ' | '}<a href={url(`${lang}/${item.path}`)}>{item.label}</a></Fragment>
+        ))}
+      </p>
+      <p>© Prefer {new Date().getFullYear()}</p>
+    </footer>
+
+    <dialog id="menu">
+      <button class="close" aria-label="Close" onclick="this.closest('dialog').close()">X</button>
+      <nav>{nav.map((item) => <a href={url(`${lang}/${item.path}`)}>{item.label}</a>)}</nav>
+      <div class="menu-logo"><img src={url('media/logo.gif')} alt="Prefer" width="162" height="121" /></div>
+    </dialog>
+  </body>
+</html>

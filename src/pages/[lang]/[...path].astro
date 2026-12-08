@@ -1,0 +1,36 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Gallery from '../../components/Gallery.astro';
+import Contacts from '../../components/Contacts.astro';
+import { url } from '../../url.js';
+import site from '../../data/site.json';
+
+export function getStaticPaths() {
+  return Object.entries(site).flatMap(([lang, { pages }]) =>
+    Object.entries(pages).map(([path, page]) => ({
+      params: { lang, path: path.replace(/\/$/, '') || undefined },
+      props: { lang, path, page },
+    })),
+  );
+}
+
+const { lang, path, page } = Astro.props;
+const html = page.html?.replaceAll('@media/', url('media/'));
+---
+<Layout lang={lang} path={path} title={page.title}>
+  {page.home && <img class="hero" src={url('media/home.jpg')} alt="Prefer" width="1600" height="1200" />}
+  {page.title && <h1>{page.title}</h1>}
+  {html && <div class="content" set:html={html} />}
+  {page.cards && (
+    <div class="cards">
+      {page.cards.map((card) => (
+        <a href={url(`${lang}/${card.path}`)}>
+          <img src={url(`media/${card.img}`)} alt="" width="300" height="200" loading="lazy" />
+          <span>{card.title}</span>
+        </a>
+      ))}
+    </div>
+  )}
+  {page.gallery && <Gallery images={page.gallery} />}
+  {path === 'contacts/' && <Contacts page={page} />}
+</Layout>
