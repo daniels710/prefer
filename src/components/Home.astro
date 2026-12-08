@@ -1,0 +1,74 @@
+---
+import { url } from '../url.js';
+import site from '../data/site.json';
+import { text, projects, productImages, SPECS_ARE_SAMPLES } from '../data/home.js';
+
+const { lang } = Astro.props;
+const t = text[lang];
+const { pages } = site[lang];
+const labelsFor = (type) => t.labels[type.startsWith('prt') ? 'wheel' : type];
+---
+<section class="band">
+  <div class="wrap intro">
+    <div>
+      <h1>{t.headline}</h1>
+      <p>{t.intro}</p>
+      <a class="button" href={url(`${lang}/contacts/`)}>{t.contact}</a>
+    </div>
+    <img src={url('media/home.jpg')} alt="Prefer" width="1600" height="1200" />
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>{t.productsTitle}</h2>
+    <div class="tiles four">
+      {productImages.map((product, i) => (
+        <a class="tile" href={url(`${lang}/${product.path}`)}>
+          <img class="product" src={url(`media/${product.img}`)} alt="" loading="lazy" />
+          <div>
+            <h3>{pages[product.path].title}</h3>
+            <p>{t.products[i]}</p>
+            <span class="more">{t.more}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="band tinted">
+  <div class="wrap">
+    <h2>{t.servicesTitle}</h2>
+    <div class="services">
+      {t.services.map(([title, body]) => (
+        <div><h3>{title}</h3><p>{body}</p></div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>{t.projectsTitle}</h2>
+    <div class="tiles three">
+      {projects.map((project) => (
+        <a class="tile" href={url(`${lang}/${project.path}`)}>
+          <img src={url(`media/${pages[project.path].gallery[0].full}`)} alt="" loading="lazy" />
+          <div>
+            <p class="meta">{[project.year, t.sectors[project.sector]].filter(Boolean).join(' · ')}</p>
+            <h3>{t.types[project.type]}</h3>
+            <dl>
+              {project.specs.map((value, i) => (
+                <Fragment><dt>{labelsFor(project.type)[i]}</dt><dd>{value}</dd></Fragment>
+              ))}
+            </dl>
+            {SPECS_ARE_SAMPLES && <p class="sample">{t.sample}</p>}
+            <span class="more">{t.view}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+    <p class="centre"><a class="button" href={url(`${lang}/references/`)}>{t.all}</a></p>
+  </div>
+</section>

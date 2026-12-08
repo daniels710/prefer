@@ -1,0 +1,35 @@
+.band { padding: 4rem 0; }
+.band + .band { padding-top: 2rem; }
+.tinted, .band.tinted { background: #f3f6f8; padding: 4rem 0; margin-bottom: 2rem; }
+.band h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; font-weight: 300; color: var(--blue-dark); }
+.band h2 { font-size: 1.75rem; font-weight: 300; text-transform: uppercase; text-align: center; color: var(--blue-dark); margin-bottom: 2rem; }
+.band h3 { margin: 0 0 .5rem; font-size: 1.125rem; font-weight: 500; line-height: 1.35; color: var(--navy); }
+.intro { display: grid; gap: 2.5rem; align-items: center; }
+.intro p { font-size: 1.125rem; margin-bottom: 1.5rem; }
+.button { display: inline-block; padding: .75rem 1.5rem; background: var(--blue-dark); color: #fff; font-weight: 500; }
+.button:hover { background: var(--navy); }
+.button.light { background: #fff; color: var(--navy); }
+.centre { text-align: center; padding-top: 2.5rem; }
+.tiles { display: grid; gap: 1rem; }
+.tile { display: flex; flex-direction: column; border: 1px solid var(--grey); background: #fff; }
+.tile:hover { box-shadow: 0 8px 24px #00000014; }
+.tile img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.tile > div { display: flex; flex: 1; flex-direction: column; padding: 1.25rem; }
+.tile .more { margin-top: auto; padding-top: 1rem; color: var(--blue-dark); font-weight: 500; }
+.meta { font-size: .875rem; color: #6b7280; }
+.tile dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; margin: .5rem 0; font-size: .875rem; }
+.tile dt { color: #6b7280; }
+.tile dd { margin: 0; }
+.sample { align-self: flex-start; padding: .125rem .5rem; font-size: .75rem; background: #fff4d6; color: #7a5200; }
+.services { display: grid; gap: 2rem; }
+.services > div { border-top: 3px solid var(--blue); padding-top: 1rem; }
+
+@media (min-width: 768px) {
+  .intro { grid-template-columns: 1fr 1fr; }
+  .tiles.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .services { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .tiles.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

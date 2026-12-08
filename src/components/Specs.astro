@@ -1,0 +1,23 @@
+---
+import { specTable } from '../data/products.js';
+import { text, SPECS_ARE_SAMPLES } from '../data/home.js';
+
+const { lang, path } = Astro.props;
+const table = specTable(lang, path);
+---
+{table && (
+  <section class="specs">
+    <h2>{table.title}</h2>
+    {SPECS_ARE_SAMPLES && <p class="sample">{text[lang].sample}</p>}
+    <div class="scroll">
+      <table>
+        <thead><tr>{table.head.map((cell) => <th scope="col">{cell}</th>)}</tr></thead>
+        <tbody>
+          {table.rows.map(([first, ...rest]) => (
+            <tr><th scope="row">{first}</th>{rest.map((cell) => <td>{cell}</td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+)}

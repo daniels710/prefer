@@ -1,9 +1,12 @@
 ---
 import '../styles/global.css';
+import '../styles/home.css';
+import { text, productImages } from '../data/home.js';
 import { url } from '../url.js';
 import site from '../data/site.json';
 
-const { lang, path, title } = Astro.props;
+const { lang, path, title, bleed = false } = Astro.props;
+const t = text[lang];
 const { nav, footer } = site[lang];
 ---
 <!doctype html>
@@ -19,38 +22,73 @@ const { nav, footer } = site[lang];
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" />
   </head>
   <body>
-    <div class="wrap languages">
-      {Object.keys(site).map((l, i) => (
-        <Fragment>
-          {i > 0 && <span class="sep">|</span>}
-          {l === lang ? <strong>{l}</strong> : <a href={url(`${l}/${path}`)}>{l}</a>}
-        </Fragment>
-      ))}
+    <div class="topbar">
+      <div class="wrap">
+        <div class="direct">
+          <a href="mailto:prefer@prefer.pt">prefer@prefer.pt</a>
+          <a href="tel:+351226097940">+351 22 609 79 40</a>
+        </div>
+        <div class="languages">
+          {Object.keys(site).map((l) =>
+            l === lang ? <strong>{l}</strong> : <a href={url(`${l}/${path}`)}>{l}</a>,
+          )}
+        </div>
+      </div>
     </div>
 
     <header>
       <div class="wrap bar">
-        <a href={url(`${lang}/`)}><img src={url('media/logo.png')} alt="Prefer" width="162" height="121" /></a>
+        <a href={url(`${lang}/`)}><img class="logo" src={url('media/logo.png')} alt="Prefer" width="162" height="121" /></a>
         <nav class="desktop">
-          {nav.map((item) => <a href={url(`${lang}/${item.path}`)}>{item.label}</a>)}
+          {nav.map((item) => (
+            <a class:list={{ button: item.path === 'contacts/' }} href={url(`${lang}/${item.path}`)}>{item.label}</a>
+          ))}
         </nav>
         <button class="burger" aria-label="Menu" onclick="document.getElementById('menu').showModal()">
-          <svg viewBox="0 0 100 80" width="40" height="40" aria-hidden="true"><rect width="100" height="20" /><rect y="30" width="100" height="20" /><rect y="60" width="100" height="20" /></svg>
+          <svg viewBox="0 0 100 80" width="32" height="32" aria-hidden="true"><rect width="100" height="14" /><rect y="32" width="100" height="14" /><rect y="64" width="100" height="14" /></svg>
         </button>
       </div>
     </header>
 
-    <main>
-      <div class="wrap"><slot /></div>
+    <main class:list={{ bleed }}>
+      {bleed ? <slot /> : <div class="wrap"><slot /></div>}
     </main>
 
     <footer>
-      <p class="policies">
-        {footer.map((item, i) => (
-          <Fragment>{i > 0 && ' | '}<a href={url(`${lang}/${item.path}`)}>{item.label}</a></Fragment>
-        ))}
-      </p>
-      <p>© Prefer {new Date().getFullYear()}</p>
+      <div class="wrap">
+        <div class="cta">
+          <h2>{t.help}</h2>
+          <div>
+            <a class="button" href="https://wa.me/351912935203">WhatsApp</a>
+            <a class="button light" href="mailto:prefer@prefer.pt">{t.email}</a>
+          </div>
+        </div>
+        <div class="columns">
+          <div>
+            <strong>PREFER</strong>
+            <p>Equipamentos para decapagem, Lda</p>
+          </div>
+          <div>
+            <strong>{t.productsTitle}</strong>
+            {productImages.map((p) => <a href={url(`${lang}/${p.path}`)}>{site[lang].pages[p.path].title}</a>)}
+          </div>
+          <div>
+            <strong>Prefer</strong>
+            {nav.map((item) => <a href={url(`${lang}/${item.path}`)}>{item.label}</a>)}
+          </div>
+          <address>
+            <strong>{nav.at(-1).label}</strong>
+            Z.I. da Maia I, Sector IX<br />Rua João Veiga Anjos, n.30, Lote 7<br />4470-439 Maia, Portugal<br />
+            <a href="tel:+351226097940">+351 22 609 79 40</a>
+          </address>
+        </div>
+        <div class="legal">
+          <span>© Prefer {new Date().getFullYear()}</span>
+          <span class="policies">
+            {footer.map((item) => <a href={url(`${lang}/${item.path}`)}>{item.label}</a>)}
+          </span>
+        </div>
+      </div>
     </footer>
 
     <dialog id="menu">
